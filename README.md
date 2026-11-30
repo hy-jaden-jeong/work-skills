@@ -16,10 +16,12 @@
 | [grill-me](skills/grill-me/SKILL.md) | 계획·결정·아이디어를 끝까지 인터뷰한다. 결정별 차이를 그림과 글로 설명한 뒤 객관식으로 묻고, 결정 목록을 확정받는다. 코드가 없는 주제는 파일 없이 끝내고, 만들 일이면 문제 맞추기 → 설계 → 인터뷰 → 확정으로 spec 한 파일을 확정한다 |
 | [build-to-spec](skills/build-to-spec/SKILL.md) | 확정된 spec대로 만들고 증명한다. slice 나누기 → 구현(실패하는 test 먼저, 기존 출력은 golden master로 지킴) → 세 방향 검증. spec 파일이 진행 상태라 끊긴 구현을 이어 간다 |
 | [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | 어려운 bug와 성능 저하의 원인을 찾아 고친다. 이 bug에서만 빨갛게 되는 빠른 재현 명령부터 만들고 → 재현을 줄이고 → 반증할 수 있는 가설 3~5개를 계측으로 가린 뒤 → 회귀 test를 먼저 쓰고 고친다 |
+| [notion-meeting-minutes](skills/notion-meeting-minutes/SKILL.md) | 핸드폰 녹음을 speech-to-text로 바꾼 전사문으로 Notion 회의록을 쓴다. 오인식·화자 교정 → 근거로만 정리 → 원문 대조 검수 → 한 번 확인 → 게시하고 다시 읽어 확인. 지난 회의의 열린 액션을 이어 받아 갱신하고, 회의록 고치기와 열린 액션 모아 보기도 한다 |
 
 함께 설치할 것이 있다. skill은 다른 skill을 같은 skills 폴더에서 찾는다.
 
 - `teach-me`, `grill-me`, `notion-writing-style`은 그림을 그릴 때 `draw-diagram`을 쓴다.
+- `notion-meeting-minutes`는 Notion에 쓸 때 `notion-writing-style`의 서식과 게시 문법을 따른다. 둘을 함께 설치한다.
 - `build-to-spec`은 spec이 없으면 `grill-me`로 spec부터 확정하고, 사용자에게 묻는 법과 spec 형식을 `grill-me`에서 읽는다. 둘을 함께 설치한다. 일하는 차례는 `grill-me`(spec 확정) → `build-to-spec`(만들고 증명)이다.
 
 ## 설치
@@ -111,7 +113,9 @@ model 이름은 vendor가 자주 바꾼다. 바꿀 때는 `agents/roles/<역할>
 
 ## 참고한 것
 
-`grill-me`와 `build-to-spec`은 두 공개 skill 모음에서 생각을 빌렸다. 글은 새로 썼다. `diagnosing-bugs`는 mattpocock/skills의 같은 이름 skill을 한국어로 옮겨 이 레포 규칙에 맞게 고쳤고, `scripts/hitl-loop.template.sh`는 그 script를 옮긴 것이라 파일 머리에 원래 저작권 표시와 MIT 라이선스를 남겼다.
+`grill-me`와 `build-to-spec`은 두 공개 skill 모음에서 생각을 빌렸다. 글은 새로 썼다. `diagnosing-bugs`는 mattpocock/skills의 같은 이름 skill을 한국어로 옮겨 이 레포 규칙에 맞게 고쳤고, `scripts/hitl-loop.template.sh`는 그 script를 옮긴 것이라 파일 머리에 원래 저작권 표시와 MIT 라이선스를 남겼다. `notion-meeting-minutes`는 아래 두 회의록 skill에서 생각을 빌리고 글은 새로 썼다.
 
 - [mattpocock/skills](https://github.com/mattpocock/skills): design tree와 frontier를 round로 묻는 인터뷰(grilling), 사실은 agent가 찾고 결정은 사용자가 내린다는 구분, 용어 맞추기(domain-modeling), 후보를 여러 개 만드는 Design It Twice와 깊은 module(codebase-design), spec 형식(to-spec), 세로로 자른 slice와 넓히고 줄이는 차례(to-tickets), 실패하는 test 먼저(tdd), spec과 규칙 두 방향 review(code-review), agent가 읽는 글 쓰는 법(writing-for-agents), 재현 loop부터 만드는 디버깅(diagnosing-bugs)
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack): shape를 고르는 기준(architect), 진 후보에서 좋은 부분을 가져오는 방식(arena), 논쟁 대신 prototype, 가장 작은 설명부터 쌓는 가르치기(teach), 계획은 설계가 확정된 뒤에(multi-phase plan), 진짜를 돌려 증명하기(prove-it-works), 확인할 수 있는 단위로 차례 짓기(sequence-verifiable-units), 돌려서 증명된 발견만 남기는 검증(interrogate)
+- [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills)의 meeting-minutes-taker: 화자는 근거를 붙여 확인받기, 긴 전사문을 나눠 맡기고 합집합으로 합치기, 원문 대조 완성도 검수, 근거 없는 내용 쓰지 않기
+- [openai/skills](https://github.com/openai/skills)에 실린 Notion의 notion-meeting-intelligence·notion-knowledge-capture: 지난 회의의 열린 결정·액션 이어 받기, 모르는 담당·기한은 모른다고 두기, 기존 페이지를 덮지 않고 고치며 충돌은 드러내기, 쓴 뒤 다시 읽어 확인하기
