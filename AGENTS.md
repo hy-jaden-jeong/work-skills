@@ -13,6 +13,18 @@
 - skill은 subagent 정의가 없는 agent에서도 돌게 쓴다("있으면 맡기고, 없으면 직접").
 - 특정 agent에만 있는 도구(선택 화면, Artifact 등)는 "있으면 쓰고(Claude Code는 X, Codex는 Y), 없으면 이렇게"로 쓴다. 한 vendor의 도구만 전제하지 않는다.
 
+## 다른 레포와의 관계
+
+- 이 레포가 범용 skill의 원본이다. 이 skill들을 고칠 때는 여기에 PR을 낸다. 다른 레포에 복사본을 만들지 않는다.
+- 회사 org의 비공개 플러그인 레포(마켓플레이스)가 이 레포를 github 소스 플러그인으로 가리킨다. 회사 전용 skill(사내 도구 위임, 사내 보고 양식, 사내 제품 개발 등)은 그 레포에만 두고 이 레포에 넣지 않는다(이 레포는 공개). 그 레포의 이름과 구조는 그 레포의 AGENTS.md에 있다.
+- 어느 쪽에 둘지 헷갈리면: 회사 이름·내부 서비스·내부 URL 없이 쓸 수 있으면 이 레포, 아니면 회사 레포.
+
+## 플러그인 버전
+
+- Claude Code 플러그인 설정은 `.claude-plugin/plugin.json`(플러그인)과 `.claude-plugin/marketplace.json`(이 레포 자체 마켓플레이스)이다. skill 폴더는 `skills/` 아래에서 자동으로 잡힌다. subagent는 `plugin.json` 의 `agents` 에 `agents/claude/` 파일을 적는다.
+- skill·subagent 정의를 바꾸는 PR은 `plugin.json` 의 `version` 을 올린다. 버전이 바뀌어야 플러그인 사용자에게 업데이트가 간다. 글만 고친 PR은 patch, skill 동작이나 skill 추가·삭제는 minor 를 올린다.
+- 새 skill이나 subagent를 더하면 `plugin.json` 의 `description`·`agents` 와 README 목록도 고친다.
+
 ## 공개 레포
 
 이 레포는 public이다.
@@ -45,6 +57,12 @@ subagent 정의를 고쳤으면 만든 파일이 원본과 맞는지 본다(종�
 
 ```bash
 python3 scripts/build_agents.py --check
+```
+
+플러그인 설정이나 skill 앞머리(`name`, `description`)를 고쳤으면 검증한다. `✔ Validation passed` 가 나와야 한다. 경고 중 '루트 CLAUDE.md 는 플러그인 문맥으로 읽히지 않는다'는 이 레포에서 일하는 agent용 파일이라 그대로 둔다(그래서 `--strict` 는 쓰지 않는다).
+
+```bash
+claude plugin validate .
 ```
 
 장표 skill을 고쳤으면 이 확인도 돌려 종료 코드 0인지 본다.

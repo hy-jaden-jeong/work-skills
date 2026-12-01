@@ -1,0 +1,13 @@
+{
+  "name": "work-skills",
+  "version": "1.0.0",
+  "description": "일할 때 쓰는 범용 skill 모음: grill-me, build-to-spec, draw-diagram, teach-me, notion-writing-style, notion-meeting-minutes, diagnosing-bugs. 판단·작업·싼 모델 subagent 정의 포함.",
+  "author": { "name": "Hyeonyeong Jeong" },
+  "repository": "https://github.com/hy-jaden-jeong/work-skills",
+  "license": "MIT",
+  "agents": [
+    "./agents/claude/fable-solver.md",
+    "./agents/claude/opus-worker.md",
+    "./agents/claude/sonnet-worker.md"
+  ]
+}

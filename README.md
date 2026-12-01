@@ -26,6 +26,18 @@
 
 ## 설치
 
+Claude Code는 플러그인으로 설치하는 것이 기본이다. skill 7개와 subagent 정의가 함께 깔리고, 버전이 오르면 플러그인 업데이트로 받는다.
+
+```
+/plugin install work-skills --marketplace hy-jaden-jeong/work-skills
+```
+
+다른 마켓플레이스가 이 레포를 가리키게 해서 설치할 수도 있다. 그래도 skill 원본은 이 레포 하나다.
+
+플러그인으로 설치했으면 아래 symbolic link 설치는 하지 않는다. 같은 skill이 두 번 보인다. Codex는 플러그인이 없으므로 아래 symbolic link 설치를 쓴다.
+
+### symbolic link 설치 (Codex, 또는 레포를 직접 고치며 쓸 때)
+
 skill 폴더를 agent의 skills 폴더 아래에 symbolic link로 건다. 레포를 `git pull` 하면 바로 반영된다.
 
 이름이 바뀌거나 없어진 skill이 있다. 예전에 설치했으면 옛 link를 지우고 아래 설치를 다시 돌린다.

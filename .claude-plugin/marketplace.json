@@ -1,0 +1,16 @@
+{
+  "name": "work-skills",
+  "owner": {
+    "name": "Hyeonyeong Jeong"
+  },
+  "metadata": {
+    "description": "hy-jaden-jeong 의 범용 업무 skill 마켓플레이스"
+  },
+  "plugins": [
+    {
+      "name": "work-skills",
+      "source": "./",
+      "description": "일할 때 쓰는 범용 skill 모음(grill-me, build-to-spec, draw-diagram, teach-me, notion-writing-style, notion-meeting-minutes, diagnosing-bugs)과 subagent 정의"
+    }
+  ]
+}
