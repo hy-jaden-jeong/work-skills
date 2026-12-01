@@ -53,4 +53,10 @@ python3 scripts/build_agents.py --check
 python3 skills/draw-diagram/scripts/render_slide.py --check
 ```
 
+말투 검사 규칙(`notion-writing-style`의 `check_tone.py`)을 고쳤으면 견본으로 확인한다(종료 코드 0).
+
+```bash
+python3 skills/notion-writing-style/scripts/check_tone.py --check
+```
+
 Claude 데스크톱 앱에서는 Write·Edit 도구로 `.html`을 쓰면 Browser pane이 열린다. 그 앱에서는 `.html` 파일을 Bash(heredoc, `sed`, `python3`)로 고친다.

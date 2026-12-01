@@ -54,7 +54,7 @@ Notion MCP(`notion-create-pages`, `notion-update-page`)로 본문을 쓰거나, 
 
 ## 표
 
-- 표는 `<table fit-page-width="true" header-row="true">`와 `<colgroup>`으로 열 너비를 지정한다.
+- 표는 `<table fit-page-width="true" header-row="true">`와 `<colgroup>`으로 열 너비를 지정한다. 열은 `<col width="120" />`처럼 스스로 닫는다. `<col width="120">`로 쓰면 게시가 validation 오류로 거절된다.
 - 열 너비 합은 약 1,310으로 맞춘다. 화면에서는 지정값의 약 86%로 그려져서 이 값이어야 전체 너비 페이지를 채운다.
 - 항목명·날짜·번호 열은 좁게, 설명 열은 넓게 나눈다.
 - 셀 안에서는 백틱 대신 `<code>…</code>`를 쓴다. 셀 내용은 인라인만 들어간다.
