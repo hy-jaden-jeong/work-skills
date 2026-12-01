@@ -5,6 +5,7 @@ references/natural-korean.md 의 "쓰지 않는 버릇" 표에서 기계로 찾�
 코드 블록(```)과 인라인 코드(`...`), 인용(>) 줄은 검사하지 않는다.
 
 종료 코드: 0 = 걸린 줄 없음, 1 = 걸린 줄 있음, 2 = 입력 오류.
+`--check` 는 견본 원고로 규칙이 기대대로 걸리는지 본다(0 = 모두 맞음).
 """
 
 import argparse
@@ -60,8 +61,36 @@ def check(lines):
     return hits
 
 
+# --check 견본: (원고, 기대하는 (줄 번호, 버릇 이름) 목록). 손으로 만든 짧은 원고다.
+SAMPLES = [
+    (["# 주문 모델", "정확히 무엇을 만드는 걸까요?", "정리하면 주문 table은 세 개다.",
+      "데이터 모델은 세 겹으로 담깁니다.", "주문 table은 3계층 12개다."],
+     [(2, "묻고 답하는 도입"), (3, "포장한 결론"), (4, "지은 비유")]),
+    (["주문 table은 3계층 12개다.", "원천 table과 1:1로 만들지 않고 분석 grain 단위로 합쳤다.", "",
+      "```", "정확히 무엇을 만드는 걸까요?", "정리하면 세 겹으로 담깁니다.", "```", "",
+      "버릇 예로 `정리하면`, `세 겹`, <code>걸까요?</code> 를 든다.",
+      "> 정확히 무엇을 만드는 걸까요?", "  > 정리하면 세 겹으로 담깁니다."],
+     []),
+    (["```", "정리하면", "```", "정리하면 두 개다."], [(4, "포장한 결론")]),
+]
+
+
+def self_check():
+    """견본 원고에서 걸리는 줄이 기대와 같은지 본다. 규칙을 고친 뒤 돌린다."""
+    bad = 0
+    for i, (lines, want) in enumerate(SAMPLES, 1):
+        got = [(no, name) for no, name, *_ in check([l + "\n" for l in lines])]
+        if got != want:
+            bad += 1
+            print(f"견본 {i}: 기대 {want}, 실제 {got}")
+    print(f"견본 {len(SAMPLES)}개 중 {bad}개 다름" if bad else f"견본 {len(SAMPLES)}개 모두 맞음")
+    return 1 if bad else 0
+
+
 def main():
-    p = argparse.ArgumentParser(description="원고에서 agent 말투 버릇을 찾는다")
+    if sys.argv[1:] == ["--check"]:
+        return self_check()
+    p = argparse.ArgumentParser(description="원고에서 agent 말투 버릇을 찾는다. --check 는 견본으로 규칙을 확인한다")
     p.add_argument("path", help="검사할 원고 파일 (Markdown 또는 Notion-flavored Markdown)")
     args = p.parse_args()
     try:
